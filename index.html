@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Churras do Bené</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1><span class="chama">🔥</span> Churras do Bené</h1>
+  </header>
+
+  <ol id="passos" hidden>
+    <li>Reserva</li><li>Convidados</li><li>Confirmação</li>
+  </ol>
+
+  <main>
+    <section id="home" class="tela ativa">
+      <span class="selo">Espeto, brasa e boa companhia</span>
+      <h2>Carne na brasa, na medida certa.</h2>
+      <p>Reserve sua mesa e deixe o resto com o Bené.</p>
+      <button data-ir="reserva">Entrar</button>
+      <div class="horario">
+        <b>Funcionamento</b>
+        Terça a domingo, das 16h às 23h<br>
+        Sábados até a meia-noite · Fechado às segundas
+      </div>
+    </section>
+
+    <section id="reserva" class="tela">
+      <h2>Faça sua reserva</h2>
+      <label>Data <input type="date" id="data"></label>
+      <div class="linha">
+        <label>Chegada <select id="ini" disabled></select></label>
+        <label>Saída <select id="fim" disabled></select></label>
+      </div>
+      <p>Escolha a mesa:</p>
+      <div id="mesas"></div>
+      <p id="erroReserva" class="erro"></p>
+      <button id="btnContinuar">Continuar</button>
+    </section>
+
+    <section id="pessoas" class="tela">
+      <h2 id="tituloMesa"></h2>
+      <form id="formPessoa">
+        <input id="nome" placeholder="Nome completo" required>
+        <input id="idade" type="number" min="0" max="120" placeholder="Idade" required>
+        <select id="sexo">
+          <option value="M">Masculino</option>
+          <option value="F">Feminino</option>
+        </select>
+        <button>Adicionar</button>
+      </form>
+      <ul id="lista"></ul>
+      <button id="btnFinalizar">Finalizar reserva</button>
+    </section>
+
+    <section id="resumo" class="tela"></section>
+    <section id="login" class="tela">
+      <h2>Acesso restrito</h2>
+      <form id="formLogin" class="linha">
+        <input id="senha" type="password" placeholder="Senha" autocomplete="off">
+        <button>Entrar</button>
+      </form>
+      <p id="erroSenha" class="erro"></p>
+      <button data-ir="home">Voltar</button>
+    </section>
+
+    <section id="admin" class="tela"></section>
+  </main>
+
+  <footer><button id="btnAdm" title="Acesso restrito">🔒</button></footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
